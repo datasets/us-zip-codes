@@ -1,0 +1,173 @@
+{
+  "name": "us-zip-codes",
+  "title": "US ZIP Code Areas (ZCTAs): Location, Area, State and County",
+  "description": "A lookup of all 33,791 US ZIP Code Tabulation Areas, the Census Bureau's map of ZIP codes, with each one's centre point (latitude and longitude), land and water area, and the state and county it mostly lies in. The largest, 99557 in Alaska, covers 13,700 square miles, more than Maryland; the smallest cover single buildings. From the Census Bureau's 2026 Gazetteer and ZCTA-to-county relationship files.",
+  "status": "enriched",
+  "version": "2026.0.0",
+  "keywords": [
+    "US ZIP codes",
+    "ZIP code latitude longitude",
+    "ZIP code to coordinates",
+    "ZCTA",
+    "ZIP Code Tabulation Areas",
+    "ZIP code to county",
+    "ZIP code to state",
+    "ZIP code area",
+    "Census gazetteer",
+    "zip code centroid"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "US Census Bureau data: a work of the US federal government, in the public domain in the United States.",
+      "path": "https://www.census.gov/about/policies/open-gov/open-data.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Census Bureau, 2026 Gazetteer Files: ZIP Code Tabulation Areas",
+      "path": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_zcta_national.zip"
+    },
+    {
+      "title": "US Census Bureau, 2020 ZCTA to County Relationship File",
+      "path": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt"
+    },
+    {
+      "title": "US Census Bureau, Gazetteer Files",
+      "path": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 450,
+    "gate": {
+      "resources": {
+        "zcta": {
+          "key": [
+            "zcta"
+          ],
+          "minRows": 33000
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "zcta",
+      "path": "data/zcta.csv",
+      "title": "ZIP Code Tabulation Areas",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "zcta",
+            "type": "string",
+            "description": "Five-digit ZIP Code Tabulation Area code (kept as text to preserve leading zeros)."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "Postal abbreviation of the state or territory holding most of the area's land."
+          },
+          {
+            "name": "county_fips",
+            "type": "string",
+            "description": "Five-digit FIPS code of the county (2020 boundaries) holding most of the area's land."
+          },
+          {
+            "name": "county",
+            "type": "string",
+            "description": "Name of that county."
+          },
+          {
+            "name": "counties",
+            "type": "integer",
+            "description": "Number of counties the area overlaps."
+          },
+          {
+            "name": "states",
+            "type": "integer",
+            "description": "Number of states the area overlaps."
+          },
+          {
+            "name": "land_area_sq_km",
+            "type": "number",
+            "description": "Land area, square kilometres."
+          },
+          {
+            "name": "water_area_sq_km",
+            "type": "number",
+            "description": "Water area, square kilometres."
+          },
+          {
+            "name": "land_area_sq_mi",
+            "type": "number",
+            "description": "Land area, square miles."
+          },
+          {
+            "name": "water_area_sq_mi",
+            "type": "number",
+            "description": "Water area, square miles."
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude of the area's internal point (a point inside the area near its centre), decimal degrees."
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude of the internal point, decimal degrees."
+          }
+        ],
+        "primaryKey": [
+          "zcta"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "map",
+      "title": "ZIP code areas crowd the East and the coasts and thin out across the West",
+      "description": "The centre point of every ZIP Code Tabulation Area in the lower 48 states; each dot is one area.",
+      "resourceName": "zcta",
+      "specType": "plot",
+      "spec": {
+        "height": 420,
+        "marginLeft": 10,
+        "marginBottom": 10,
+        "x": {
+          "domain": [
+            -125,
+            -66.5
+          ],
+          "axis": null
+        },
+        "y": {
+          "domain": [
+            24,
+            50
+          ],
+          "axis": null
+        },
+        "marks": [
+          {
+            "type": "dot",
+            "x": "longitude",
+            "y": "latitude",
+            "r": 0.6,
+            "fill": "#111827",
+            "fillOpacity": 0.5,
+            "stroke": null,
+            "clip": true
+          }
+        ]
+      }
+    }
+  ]
+}
