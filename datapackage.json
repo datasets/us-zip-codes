@@ -1,7 +1,7 @@
 {
   "name": "us-zip-codes",
   "title": "US ZIP Code Areas (ZCTAs): Location, Area, State and County",
-  "description": "A lookup of all 33,791 US ZIP Code Tabulation Areas, the Census Bureau's map of ZIP codes, with each one's centre point (latitude and longitude), land and water area, and the state and county it mostly lies in. The largest, 99557 in Alaska, covers 13,700 square miles, more than Maryland; the smallest cover single buildings. From the Census Bureau's 2026 Gazetteer and ZCTA-to-county relationship files.",
+  "description": "A lookup of all 33,791 US ZIP Code Tabulation Areas, the Census Bureau's map of ZIP codes, with each one's centre point (latitude and longitude), land and water area, and the state and county it mostly lies in. The largest, 99557 in Alaska, covers 13,700 square miles of land, more than Maryland; the smallest cover a city block or less. From the Census Bureau's 2026 Gazetteer and ZCTA-to-county relationship files.",
   "status": "monitored",
   "version": "2026.0.0",
   "keywords": [
@@ -71,7 +71,7 @@
           {
             "name": "state",
             "type": "string",
-            "description": "Postal abbreviation of the state or territory holding most of the area's land."
+            "description": "Postal abbreviation of the state or territory of that county (the county holding most of the area's land)."
           },
           {
             "name": "county_fips",
@@ -86,12 +86,12 @@
           {
             "name": "counties",
             "type": "integer",
-            "description": "Number of counties the area overlaps."
+            "description": "Number of counties the area overlaps, counting any overlap, however small."
           },
           {
             "name": "states",
             "type": "integer",
-            "description": "Number of states the area overlaps."
+            "description": "Number of states the area overlaps, counting any overlap, however small."
           },
           {
             "name": "land_area_sq_km",

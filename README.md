@@ -3,9 +3,9 @@ Where is a ZIP code, and how big is it? This dataset lists all 33,791 ZIP Code T
 ## What stands out
 
 - **Texas has the most.** It has about 2,000 ZIP code areas, ahead of Pennsylvania, New York and California (about 1,800 each).
-- **Sizes vary enormously.** The largest, 99557 in Alaska, covers 13,700 square miles of land, more than the whole of Maryland; the smallest, in Midtown Manhattan and elsewhere, cover less than a hundredth of a square mile, about a city block. The typical area covers 35 square miles.
+- **Sizes vary enormously.** The largest, 99557 in Alaska, covers 13,700 square miles of land, more than the whole of Maryland; the smallest, in Cookeville, Tennessee, and Midtown Manhattan, cover less than a hundredth of a square mile, about a city block. The typical area covers 35 square miles.
 - **Not all land has a ZIP code area.** ZCTAs cover about 80% of US land: large stretches of national forest, desert and wilderness with no addresses fall outside them.
-- **Many cross boundaries.** About 10,000 areas, nearly a third, span more than one county, and 137 cross a state line.
+- **Many cross boundaries.** About 7,700 areas have at least 5% of their land in a second county, and 90 in a second state. Counting every overlap, however small, about 10,000 touch more than one county and 137 more than one state.
 
 ## Data
 
@@ -15,7 +15,7 @@ Codes are text, to keep leading zeros (00601 is in Puerto Rico). The list covers
 
 ## Method and caveats
 
-ZCTAs are not the same as the Postal Service's ZIP codes. The Census Bureau builds them from census blocks, assigning each block to the ZIP code most of its addresses use, so they approximate ZIP code delivery areas; ZIP codes for post office boxes, single large organisations or military mail have no area and no ZCTA. The ZCTAs were drawn for the 2020 census and stay the same until the 2030 census; the Census Bureau republishes them each year in its gazetteer. The internal point lies inside the area, near its centre, so it suits mapping and distance estimates but is not a postal address. State and county come from the Census Bureau's 2020 ZCTA-to-county relationship file: each area takes the county with the largest share of its land, using 2020 county boundaries, so Connecticut appears by its former counties rather than the planning regions used since 2022.
+ZCTAs are not the same as the Postal Service's ZIP codes. The Census Bureau builds them from census blocks, assigning each block to the ZIP code most of its addresses use, so they approximate ZIP code delivery areas; ZIP codes for post office boxes and military mail, and many for single large organisations, have no area and no ZCTA. The set of ZCTAs was drawn for the 2020 census and stays the same until the 2030 census; the Census Bureau republishes them each year in its gazetteer, with small revisions to their measured areas. The internal point lies inside the area, near its centre, so it suits mapping and distance estimates but is not a postal address. State and county come from the Census Bureau's 2020 ZCTA-to-county relationship file: each area takes the county with the largest share of its land, and that county's state, using 2020 county boundaries, so Connecticut appears by its former counties rather than the planning regions used since 2022.
 
 ## Source and licence
 
@@ -23,4 +23,4 @@ US Census Bureau, [2026 Gazetteer Files](https://www.census.gov/geographies/refe
 
 ## Upkeep
 
-Living, updated monthly. A GitHub Action (`.github/workflows/update.yml`) checks on the 2nd of each month for a newer gazetteer (`scripts/fetch.sh`), rebuilds the CSV (`scripts/build.py`) and commits it when it changes, after a data check. The areas themselves change only after the 2030 census.
+Living, updated monthly. A GitHub Action (`.github/workflows/update.yml`) checks on the 2nd of each month for a newer gazetteer (`scripts/fetch.sh`), rebuilds the CSV (`scripts/build.py`) and commits it when it changes, after a data check. The list of areas changes only after the 2030 census; their measured areas are revised slightly each year.
