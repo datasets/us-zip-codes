@@ -1,7 +1,7 @@
 {
   "name": "us-zip-codes",
   "title": "US ZIP Code Areas (ZCTAs): Location, Area, State and County",
-  "description": "A lookup of all 33,791 US ZIP Code Tabulation Areas, the Census Bureau's map of ZIP codes, with each one's centre point (latitude and longitude), land and water area, and the state and county it mostly lies in. The largest, 99557 in Alaska, covers 13,700 square miles of land, more than Maryland; the smallest cover a city block or less. From the Census Bureau's 2026 Gazetteer and ZCTA-to-county relationship files.",
+  "description": "The largest US ZIP code area, 99557 in Alaska, covers 13,700 square miles of land, more than Maryland; the smallest cover a city block or less. A lookup of all 33,791 ZIP Code Tabulation Areas, the Census Bureau's map of ZIP codes, with each one's centre point, land and water area, and the state and county it mostly lies in, from the Census Bureau's 2026 Gazetteer and ZCTA-to-county files.",
   "status": "monitored",
   "version": "2026.0.0",
   "keywords": [
