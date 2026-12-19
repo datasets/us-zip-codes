@@ -139,21 +139,20 @@
       "specType": "plot",
       "spec": {
         "height": 420,
-        "marginLeft": 10,
-        "marginBottom": 10,
+        "marginLeft": 40,
         "x": {
           "domain": [
             -125,
             -66.5
           ],
-          "axis": null
+          "label": "Longitude"
         },
         "y": {
           "domain": [
             24,
             50
           ],
-          "axis": null
+          "label": "Latitude"
         },
         "marks": [
           {
