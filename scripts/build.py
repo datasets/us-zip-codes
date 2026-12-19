@@ -31,5 +31,5 @@ with open(os.path.join(ROOT, "data", "zcta.csv"), "w", newline="") as f:
         main = max(ps)  # the county holding most of the ZCTA's land
         states = {c[:2] for _, _, c, _ in ps}
         w.writerow([row["GEOID"], STATES[main[2][:2]], main[2], main[3], len(ps), len(states), f"{int(row['ALAND']) / 1e6:.3f}", f"{int(row['AWATER']) / 1e6:.3f}", row["ALAND_SQMI"], row["AWATER_SQMI"],
-                    row["INTPTLAT"], row["INTPTLONG"]])
+                    f"{float(row['INTPTLAT']):.6f}", f"{float(row['INTPTLONG']):.6f}"])
 print(len(rows), "ZCTAs from the", vintage, "gazetteer")
